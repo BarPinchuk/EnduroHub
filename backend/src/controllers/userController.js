@@ -24,7 +24,7 @@ export async function updateMe(req, res) {
       return res.status(400).json({ message: "No fields to update" });
 
     const updatedUser = await User.findByIdAndUpdate(req.user.id, updates, {
-      new: true,
+      returnDocument: "after",
       runValidators: true,
     });
 
