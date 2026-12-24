@@ -44,3 +44,14 @@ export async function updateMe(req, res) {
     res.status(500).json({ message: "Couldn't update User" });
   }
 }
+
+// DELETE /api/users/me
+export async function deleteMe(req, res) {
+  try {
+    const user = await User.findByIdAndDelete(req.user.id);
+    if (!user) return res.status(404).json({ message: "User not found" });
+    res.status(200).json({ message: "User deleted successfully", user });
+  } catch (error) {
+    res.status(500).json({ message: "Couldn't delete User" });
+  }
+}
