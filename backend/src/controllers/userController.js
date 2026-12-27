@@ -16,10 +16,19 @@ export async function updateMe(req, res) {
   try {
     // Allowlist only editable profile fields to prevent mass assignment
     const updates = {};
-    const fields = ["name", "phone", "trainingZones"];
+    const fields = ["name", "phone"];
+    const zones = ["ftp", "maxHr", "thresholdHr", "thresholdPaceSecPerKm"];
+
     for (const field of fields) {
       if (req.body[field] !== undefined) updates[field] = req.body[field];
     }
+
+    if (req.body["trainingZones"] !== undefined && req.body["trainingZones"] !== null){
+      for (const zone of zones){
+        if (req.body["trainingZones"][zone] !== undefined) updates[`trainingZones.${zone}`] = req.body["trainingZones"][zone];
+      }
+    }
+
     if (Object.keys(updates).length === 0)
       return res.status(400).json({ message: "No fields to update" });
 
